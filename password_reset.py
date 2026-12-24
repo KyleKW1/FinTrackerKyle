@@ -12,27 +12,13 @@ import secrets
 import smtplib
 from email.message import EmailMessage
 
-# ============================================
-# EMAIL CONFIGURATION
-# ============================================
-APP_EMAIL = "fintrackeralerts@gmail.com"
-APP_EMAIL_PASSWORD = "myhdkbyrzmpvwjyb"
-SMTP_SERVER = "smtp.gmail.com"
-SMTP_PORT = 587
+# Credentials come from Streamlit secrets via config.py. Never write them here.
+from config import DB_CONFIG, EMAIL_CONFIG
 
-# ============================================
-# DATABASE CONFIGURATION (same as Test3.py)
-# ============================================
-DB_CONFIG = {
-    'host': 'mysql-11beff9b-kamarwatson36-874b.g.aivencloud.com',
-    'port': 11510,
-    'user': 'avnadmin',
-    'password': 'AVNS_Dxyg2mu3MEiRoVyasff',
-    'database': 'defaultdb',
-    'ssl_disabled': False,
-    'ssl_verify_cert': True,
-    'ssl_verify_identity': True
-}
+APP_EMAIL = EMAIL_CONFIG['sender_email']
+APP_EMAIL_PASSWORD = EMAIL_CONFIG['sender_password']
+SMTP_SERVER = EMAIL_CONFIG['smtp_server']
+SMTP_PORT = EMAIL_CONFIG['smtp_port']
 
 # ============================================
 # DATABASE FUNCTIONS

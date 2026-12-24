@@ -19,9 +19,9 @@ except ImportError:
 
 
 def create_connection():
-    """Create database connection with SSL fix"""
+    """Create database connection over TLS"""
     try:
-        # Create connection config with SSL disabled for Streamlit Cloud
+        # Connection settings come from Streamlit secrets (see config.py)
         connection_config = {
             'host': DB_CONFIG['host'],
             'port': DB_CONFIG['port'],
@@ -30,7 +30,7 @@ def create_connection():
             'database': DB_CONFIG['database'],
             'connection_timeout': 30,
             'autocommit': False,
-            'ssl_disabled': True  # Disable SSL verification
+            'ssl_disabled': False  # TiDB Cloud refuses unencrypted connections
         }
         
         connection = mysql.connector.connect(**connection_config)
